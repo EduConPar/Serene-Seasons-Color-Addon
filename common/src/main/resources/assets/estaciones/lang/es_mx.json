@@ -1,0 +1,5 @@
+{
+  "estaciones.command.reload.success": "Colores de estación recargados desde config/estaciones.json.",
+  "estaciones.command.reload.invalid": "Colores de estación recargados, pero %s valor(es) no eran válidos y usan el de fábrica. Los detalles están en el log.",
+  "estaciones.command.reload.failed": "No se pudo leer config/estaciones.json y no se ha cambiado nada: %s"
+}

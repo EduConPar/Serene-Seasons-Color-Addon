@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.estaciones.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "com.estaciones.mixin.EstacionesMixinPlugin",
+  "mixins": [
+    "SeasonHooksMixin",
+    "SeasonColorProviderMixin",
+    "SeasonsConfigMixin"
+  ],
+  "client": [
+    "SeasonColorHandlersMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

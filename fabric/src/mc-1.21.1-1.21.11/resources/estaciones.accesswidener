@@ -1,0 +1,7 @@
+accessWidener v2 named
+
+# Serene Seasons sustituye estos resolutores de color en el cliente y los abre con su propio access
+# widener. Aquí se abren igual (más el del agua, que él no toca) para poder poner los nuestros encima.
+mutable field net/minecraft/client/renderer/BiomeColors GRASS_COLOR_RESOLVER Lnet/minecraft/world/level/ColorResolver;
+mutable field net/minecraft/client/renderer/BiomeColors FOLIAGE_COLOR_RESOLVER Lnet/minecraft/world/level/ColorResolver;
+mutable field net/minecraft/client/renderer/BiomeColors WATER_COLOR_RESOLVER Lnet/minecraft/world/level/ColorResolver;

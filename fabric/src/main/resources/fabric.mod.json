@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "estaciones",
+  "version": "${version}",
+  "name": "Serene Seasons Water Color Addon",
+  "description": "Le añade a Serene Seasons colores de estación editables en un solo fichero de config, el color absoluto por subestación, el color del agua, el color y el clima tomados del bioma de tierra más cercano, y el contador de años que hace falta para llevar un calendario. Todo por encima del mod oficial, sin tocar su jar.",
+  "authors": [
+    "capi"
+  ],
+  "license": "MIT",
+  "icon": "estaciones.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.estaciones.fabric.EstacionesFabric"
+    ],
+    "client": [
+      "com.estaciones.fabric.EstacionesFabricClient"
+    ]
+  },
+  "mixins": [
+    "estaciones.mixins.json"
+  ],
+  "accessWidener": "estaciones.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "${fabric_mc_range}",
+    "java": ">=${java_version}",
+    "sereneseasons": "${ss_fabric_range}"
+  },
+  "suggests": {
+    "warmod": "*",
+    "skipnight": "*"
+  }
+}

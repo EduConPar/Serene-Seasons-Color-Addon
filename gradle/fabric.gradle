@@ -1,0 +1,48 @@
+// Hasta 1.21.11 Minecraft viene ofuscado y Loom tiene que remapear; desde 26.1 ya no.
+def obfuscated = project.minecraft_version.startsWith('1.')
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+ext.loader = 'fabric'
+apply from: rootProject.file('gradle/common.gradle')
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	if (obfuscated) {
+		mappings loom.officialMojangMappings()
+		modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+		modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+		modCompileOnly sereneSeasons
+		modCompileOnly glitchCore
+		modLocalRuntime sereneSeasons
+		modLocalRuntime glitchCore
+	} else {
+		implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+		implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+		compileOnly sereneSeasons
+		compileOnly glitchCore
+		localRuntime sereneSeasons
+		localRuntime glitchCore
+	}
+	// GlitchCore lleva NightConfig dentro (META-INF/jars); javac lo necesita para leer la config de
+	// Serene Seasons, que hereda de sus clases.
+	compileOnly "com.electronwill.night-config:toml:3.6.7"
+	// Loom no carga en desarrollo los jars anidados de una dependencia de maven: los de GlitchCore
+	// (todas sus versiones de Fabric llevan estos tres) se ponen a mano para runServer/runClient.
+	localRuntime "com.electronwill.night-config:toml:3.6.7"
+	localRuntime "net.jodah:typetools:0.6.3"
+}
+
+loom {
+	// Para compilar: BiomeColors abierto igual que lo abre Serene Seasons, más el agua.
+	accessWidenerPath = findResource('estaciones.accesswidener')
+	runs {
+		server {
+			runDir = "../../run/${project.name}/server"
+			vmArg '-Dmixin.debug.export=true'
+			// Para tools/smoke.sh: ver Estaciones.preloadForSmokeTest.
+			vmArg '-Destaciones.smoke=true'
+		}
+		client {
+			runDir = "../../run/${project.name}/client"
+		}
+	}
+}

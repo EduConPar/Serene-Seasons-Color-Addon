@@ -1,0 +1,37 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="estaciones"
+version="${version}"
+displayName="Serene Seasons Water Color Addon"
+${logo_key}="estaciones.png"
+authors="capi"
+description='''
+Le añade a Serene Seasons colores de estación editables en un solo fichero de config, el color absoluto por subestación, el color del agua, el color y el clima tomados del bioma de tierra más cercano, y el contador de años que hace falta para llevar un calendario. Todo por encima del mod oficial, sin tocar su jar.
+'''
+
+[[mixins]]
+config="estaciones.mixins.json"
+
+[[dependencies.estaciones]]
+modId="neoforge"
+type="required"
+versionRange="${neo_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.estaciones]]
+modId="minecraft"
+type="required"
+versionRange="${mc_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.estaciones]]
+modId="sereneseasons"
+type="required"
+versionRange="${ss_neo_range}"
+ordering="AFTER"
+side="BOTH"

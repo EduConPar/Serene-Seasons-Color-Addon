@@ -1,0 +1,5 @@
+{
+  "estaciones.command.reload.success": "Season colours reloaded from config/estaciones.json.",
+  "estaciones.command.reload.invalid": "Season colours reloaded, but %s value(s) were invalid and use the default instead. See the log for details.",
+  "estaciones.command.reload.failed": "Could not read config/estaciones.json, nothing was changed: %s"
+}

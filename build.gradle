@@ -1,0 +1,20 @@
+plugins {
+	id 'net.neoforged.moddev' version "${moddev_version}" apply false
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+}
+
+// ./gradlew collectJars deja el jar publicable de cada target en build/release/<loader>/.
+// Con configure-on-demand, solo se configuran los targets que se piden (Loom prepara Minecraft al configurar).
+tasks.register('collectJars', Sync) {
+	into layout.buildDirectory.dir('release')
+	subprojects.each { p ->
+		def loader = p.name.substring(0, p.name.indexOf('-'))
+		def remapped = p.name.startsWith('fabric-1.')
+		dependsOn "${p.path}:${remapped ? 'remapJar' : 'jar'}"
+		from(p.layout.buildDirectory.dir('libs')) {
+			include "*+${p.name}.jar"
+			into loader
+		}
+	}
+}

@@ -1,0 +1,40 @@
+apply plugin: 'net.neoforged.moddev'
+ext.loader = 'neoforge'
+apply from: rootProject.file('gradle/common.gradle')
+
+def runDir = "run/${project.name}"
+
+neoForge {
+	version = project.neoforge_version
+	// Para compilar: BiomeColors abierto igual que lo abre Serene Seasons, más el agua.
+	accessTransformers.from(findResource('META-INF/accesstransformer.cfg'))
+
+	mods {
+		estaciones {
+			sourceSet sourceSets.main
+		}
+	}
+
+	runs {
+		server {
+			server()
+			gameDirectory = rootProject.file("${runDir}/server")
+			// Deja en .mixin.out/ las clases ya transformadas: así se ve que los mixins entran de verdad.
+			systemProperty 'mixin.debug.export', 'true'
+			// Para tools/smoke.sh: ver Estaciones.preloadForSmokeTest.
+			systemProperty 'estaciones.smoke', 'true'
+		}
+		client {
+			client()
+			gameDirectory = rootProject.file("${runDir}/client")
+		}
+	}
+}
+
+dependencies {
+	compileOnly sereneSeasons
+	compileOnly glitchCore
+	// Solo para runServer/runClient; no entra en el jar.
+	runtimeOnly sereneSeasons
+	runtimeOnly glitchCore
+}

@@ -1,0 +1,92 @@
+// Común a todos los subproyectos: qué carpetas de código entran según la versión de Minecraft.
+//
+// Además de <base>/src/main, entran las carpetas <base>/src/mc-<desde>-<hasta> (ambas incluidas)
+// y <base>/src/mc-<desde>+ cuya franja contenga la versión del subproyecto. Así, un archivo que
+// cambia entre versiones vive en varias de esas carpetas, cada una con su franja.
+
+static int compareMc(String a, String b) {
+	def x = a.tokenize('.')*.toInteger()
+	def y = b.tokenize('.')*.toInteger()
+	for (int i = 0; i < Math.max(x.size(), y.size()); i++) {
+		int c = (i < x.size() ? x[i] : 0) <=> (i < y.size() ? y[i] : 0)
+		if (c != 0) return c
+	}
+	return 0
+}
+
+static boolean inRange(String dirName, String mc) {
+	def range = dirName.substring('mc-'.length())
+	if (range.endsWith('+')) {
+		return compareMc(mc, range[0..-2]) >= 0
+	}
+	def (from, to) = range.split('-', 2)
+	return compareMc(mc, from) >= 0 && compareMc(mc, to) <= 0
+}
+
+def mc = project.minecraft_version
+ext.codeDirs = { String kind ->
+	def dirs = []
+	['common', loader].each { base ->
+		dirs << rootProject.file("${base}/src/main/${kind}")
+		rootProject.file("${base}/src").eachDirMatch(~/mc-.*/) { d ->
+			if (inRange(d.name, mc)) dirs << new File(d, kind)
+		}
+	}
+	return dirs.findAll { it.exists() }
+}
+// El primer archivo con ese nombre en las carpetas de recursos de este target (o null).
+ext.findResource = { String path ->
+	codeDirs('resources').collect { new File(it, path) }.find { it.exists() }
+}
+
+version = "${project.mod_version}+${loader}-${mc}"
+group = project.maven_group
+base.archivesName = 'sereneseasonswatercolor'
+
+sourceSets.main.java.srcDirs = codeDirs('java')
+sourceSets.main.resources.srcDirs = codeDirs('resources')
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(project.java_version as int)
+tasks.withType(JavaCompile).configureEach {
+	options.release = project.java_version as int
+	options.encoding = 'UTF-8'
+}
+
+// Serene Seasons y GlitchCore son All Rights Reserved: se compila contra los jars oficiales, que
+// Gradle baja del maven de Modrinth (por id de versión: el número se repite en cada loader) y que
+// no entran en el jar publicado. El jugador los instala aparte.
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter { includeGroup 'maven.modrinth' }
+	}
+}
+ext.sereneSeasons = "maven.modrinth:serene-seasons:${project.sereneseasons_id}"
+ext.glitchCore = "maven.modrinth:glitchcore:${project.glitchcore_id}"
+
+// Versión mínima de Serene Seasons que se pide: la serie (dos primeros números) contra la que se compila,
+// o ss_min si el jar entra también en versiones de Minecraft con otra serie de Serene Seasons.
+def ssSeries = project.findProperty('ss_min') ?: project.sereneseasons_version.tokenize('.').take(2).join('.')
+
+processResources {
+	def props = [
+			version        : project.mod_version,
+			mc_range       : project.findProperty('mc_range') ?: '',
+			neo_range      : project.findProperty('neo_range') ?: '',
+			fabric_mc_range: project.findProperty('fabric_mc_range') ?: '',
+			ss_neo_range   : "[${ssSeries},)",
+			ss_fabric_range: ">=${ssSeries}",
+			java_version   : project.java_version,
+			// NeoForge 26.1 cambia logoFile por iconFile (para iconos cuadrados).
+			logo_key       : compareMc(mc, '26.1') >= 0 ? 'iconFile' : 'logoFile',
+	]
+	inputs.properties props
+	filesMatching(['META-INF/neoforge.mods.toml', 'fabric.mod.json']) {
+		expand props
+	}
+}

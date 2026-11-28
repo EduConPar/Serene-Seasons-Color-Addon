@@ -1,0 +1,30 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'NeoForged'
+			url = 'https://maven.neoforged.net/releases'
+		}
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+plugins {
+	// Descarga los JDK que falten (21 para 1.21.x, 25 para 26.x).
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'estaciones'
+
+// Un subproyecto por carpeta de targets/: <loader>-<versión de Minecraft>, p. ej. neoforge-1.21.1.
+// Cada uno solo tiene un gradle.properties; el código sale de common/, neoforge/ y fabric/.
+file('targets').eachDir { dir ->
+	include dir.name
+	def target = project(":${dir.name}")
+	target.projectDir = dir
+	target.buildFileName = "../../gradle/${dir.name.substring(0, dir.name.indexOf('-'))}.gradle"
+}
