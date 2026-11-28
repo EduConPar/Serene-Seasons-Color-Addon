@@ -2,7 +2,7 @@
 
 Lo que el fork privado de Serene Seasons hacía, hecho desde fuera con mixins, para NeoForge y Fabric
 de Minecraft 1.21.1 a 26.3. Qué añade y por qué existe: `README-fabric-original.md` (el README del
-proyecto de Fabric 1.21.11, que sigue valiendo) y `MODRINTH.md`.
+proyecto de Fabric 1.21.11, que sigue valiendo).
 
 Sale de juntar los dos proyectos de una sola versión, `Neoforge 1.21.1/estaciones/` y
 `Fabric 1.21.11/estaciones-fabric/` (los dos en la 0.2.2), que se dejan como estaban. La estructura
