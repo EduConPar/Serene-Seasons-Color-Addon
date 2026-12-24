@@ -1,7 +1,7 @@
 # Estaciones (Serene Seasons Water Color Addon), multi-loader
 
 Lo que el fork privado de Serene Seasons hacía, hecho desde fuera con mixins, para NeoForge y Fabric
-de Minecraft 1.21.1 a 26.3. Qué añade y por qué existe: `README-fabric-original.md` (el README del
+de Minecraft 1.21.1 a 26.4. Qué añade y por qué existe: `README-fabric-original.md` (el README del
 proyecto de Fabric 1.21.11, que sigue valiendo).
 
 Sale de juntar los dos proyectos de una sola versión, `Neoforge 1.21.1/estaciones/` y
@@ -10,7 +10,7 @@ es la de `Neoforge 1.21.1/hiddenspoils/` y la guía general es `Visual/PORTEO-MO
 
 ## Versiones
 
-Un jar por loader y versión de Minecraft (20 en total):
+Un jar por loader y versión de Minecraft (22 en total):
 
 | Minecraft | NeoForge | Fabric (versiones que acepta el jar) | Serene Seasons contra el que se compila |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Un jar por loader y versión de Minecraft (20 en total):
 | 26.1.2  | 26.1.2 | 26.1 – 26.1.2   | 26.1.2.0.7 |
 | 26.2    | 26.2   | 26.2            | 26.1.2.0.6 (el jar de 26.2) |
 | 26.3    | 26.3   | 26.3            | 26.1.2.0.7 (el jar de 26.3) |
+| 26.4    | 26.4 (beta) | 26.4         | 26.1.2.0.13 (el jar de 26.4) |
 
 - NeoForge no tiene versión estable para 1.21.2, 1.21.6, 1.21.7 ni 1.21.9: esas solo las cubre Fabric.
 - Serene Seasons para Fabric pide su versión exacta de Minecraft, así que cada versión de Minecraft
@@ -66,6 +67,15 @@ Gradle se ejecuta con Java 25 (lo descarga solo la primera vez).
     ./gradlew :fabric-1.21.11:runClient
 
 Los mundos y carpetas de ejecución están en `run/<target>/`.
+
+### 26.4 y 26.3 (2026-12-23, versión 0.3.1)
+
+- 26.4 y 26.3 pasan `tools/smoke.sh` en los dos loaders; 26.3, con Serene Seasons 26.1.2.0.7 y .12.
+- **Cliente de 26.4 probado** en Fabric y NeoForge con el jar publicable: hierba, hojas, abedul y agua
+  cambian en verano, otoño e invierno. Sin probar: `/estaciones reload` y Minecraft 26.4.1.
+- Serene Seasons 26.1.2.0.13 para Fabric pide exactamente Minecraft 26.4: en 26.4.1 no carga.
+- Los demás targets solo se han recompilado (Loom pasa a 1.19.7).
+- `SnowConfig` (desde 26.3) busca la opción de nieve por reflexión: cambia de nombre en la 26.1.2.0.11.
 
 ### Qué está probado (2026-11-26, versión 0.3.0)
 

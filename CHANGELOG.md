@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1
+
+### Added
+- **Minecraft 26.4**, for NeoForge and Fabric. Use it with Serene Seasons 26.1.2.0.13 and GlitchCore 26.3.0.0.6, or newer.
+
+### Fixed
+- **Minecraft 26.3: works with Serene Seasons 26.1.2.0.11 and newer.** Serene Seasons split its `generateSnowAndIce` option into `generateSnow` and `generateIce`, and 0.3.0 still looked for the old one, which could crash the game when it rained or snowed on a beach, river or ocean. Older Serene Seasons versions for 26.3 still work.
+
+### Notes
+- No config changes: your `estaciones.json` is kept as it is. If you play on 26.2 or older, nothing changes for you.
+
 ## 0.3.0
 
 ### Added

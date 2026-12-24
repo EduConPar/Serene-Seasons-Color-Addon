@@ -3,6 +3,7 @@ package com.estaciones.mixin;
 import com.estaciones.Estaciones;
 import com.estaciones.season.NearestBiome;
 import com.estaciones.season.SeasonTags;
+import com.estaciones.season.SnowConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.LevelReader;
@@ -11,7 +12,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import sereneseasons.init.ModConfig;
 import sereneseasons.season.SeasonHooks;
 
 /**
@@ -65,7 +65,7 @@ public abstract class SeasonHooksMixin {
          return;
       }
 
-      boolean snow = ModConfig.seasons.generateSnowAndIce
+      boolean snow = SnowConfig.generateSnow()
          ? SeasonHooks.coldEnoughToSnowSeasonal(level, nearest, pos, seaLevel)
          : nearest.value().coldEnoughToSnow(pos, seaLevel);
       cir.setReturnValue(snow ? Biome.Precipitation.SNOW : Biome.Precipitation.RAIN);

@@ -1,4 +1,4 @@
-import socket, struct, sys
+import os, socket, struct, sys
 
 def pkt(s, rid, typ, body):
     data = struct.pack('<ii', rid, typ) + body.encode() + b'\x00\x00'
@@ -12,7 +12,7 @@ def recv(s):
     rid, typ = struct.unpack('<ii', buf[:8])
     return rid, buf[8:-2].decode(errors='replace')
 
-s = socket.create_connection(('localhost', 25599))
+s = socket.create_connection(('localhost', int(os.environ.get('RCON_PORT', 25599))))
 pkt(s, 1, 3, 'test')
 recv(s)
 cmds = sys.argv[1:] or [l.strip() for l in sys.stdin if l.strip() and not l.startswith('#')]
